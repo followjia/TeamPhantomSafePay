@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+
+.dark-bg-theme {
+  @apply bg-gradient-to-br from-[#061829] via-[#0b2540] to-[#0e1e35] text-white;
+}
+
+
+.light-bg-theme {
+  @apply bg-gradient-to-br from-[#d6dbe3] via-[#e3e7ed] to-[#c7ccd5] text-slate-900;
+}
+
+/* ========== SCROLL ANIMATION (for marquee/slider) ========== */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 25s linear infinite;
+}
+
+/* ========== CARD BACKGROUND ========== */
+.card-bg {
+  @apply bg-gradient-to-r from-cyan-600 to-green-600 text-white;
+}
+
+/* ========== ROOT COLORS (LIGHT + DARK THEMES) ========== */
+:root {
+  --bg-color: #1a1a1a;
+  --wave-primary: #3b82f6;
+  /* blue-500 */
+  --wave-secondary: #0ea5e9;
+  /* sky-500 */
+  --wave-accent: #22d3ee;
+  /* cyan-400 */
+
+  /* google font */
+  --font-inter: 'Inter', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+}
+
+.dark {
+  --wave-primary: #0ea5e9;
+  /* sky-500 */
+  --wave-secondary: #0284c7;
+  /* blue-600 */
+  --wave-accent: #38bdf8;
+  /* sky-400 */
+}
+
+/* ========== ANIMATED GRADIENT BACKGROUND ========== */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-gradient-animate {
+  background: linear-gradient(-45deg, #1F2937, #4B5563, #16a34a, #111827);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+/* ========== WAVE CONTAINER ========== */
+.wave-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* ========== WAVE LAYERS ========== */
+.wave {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  background-repeat: repeat-x;
+  opacity: 0.5;
+  animation: waveMove 10s linear infinite;
+  border-radius: 45% 55% 50% 50%;
+}
+
+/* Each layer for depth */
+.wave1 {
+  background: radial-gradient(circle at 50% 80%, var(--wave-primary) 40%, transparent 70%);
+  animation-duration: 12s;
+  opacity: 0.4;
+}
+
+.wave2 {
+  background: radial-gradient(circle at 60% 80%, var(--wave-secondary) 40%, transparent 70%);
+  animation-duration: 16s;
+  opacity: 0.3;
+}
+
+.wave3 {
+  background: radial-gradient(circle at 40% 80%, var(--wave-accent) 40%, transparent 70%);
+  animation-duration: 20s;
+  opacity: 0.25;
+}
+
+/* ========== WAVE MOTION ========== */
+@keyframes waveMove {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    border-radius: 45% 55% 50% 50%;
+  }
+
+  25% {
+    border-radius: 50% 45% 55% 50%;
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-5px) rotate(1deg);
+    border-radius: 55% 50% 50% 45%;
+  }
+
+  75% {
+    border-radius: 50% 55% 45% 50%;
+  }
+
+  100% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    border-radius: 45% 55% 50% 50%;
+  }
+
+
+
+}
+
+/* Default body font */
+body {
+  font-family: var(--font-inter);
+}
+
+/* Headings font style */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-montserrat);
+}
+
+
+  .primary-button {
+    @apply relative inline-block m-[15px]  bg-transparent cursor-pointer transition ease-out duration-1000 border-2 border-cyan-500 shadow-[inset_0_0_0_0_rgb(6_182_212)] ;
+  }
+
+  .primary-button:hover {
+    @apply text-white shadow-[inset_0_-100px_0_0_theme('colors.cyan.500')];
+  }
+
+  .primary-button:active {
+    @apply scale-90;
+  }
